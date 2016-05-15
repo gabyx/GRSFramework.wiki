@@ -293,8 +293,10 @@ in each configured job folder there is a `submit.sh` and `submitAll.sh` script w
 The batch system so far configured is [Platform LSF](https://en.wikipedia.org/wiki/Platform_LSF) which uses the `bsub` command.
 You can adjust this in your `Job.ini`
 
-Executing a configured job with the [HPCJobConfigurator](www.github.ch/gabyx/HPCJobConfigurator) follows the procedure visualized in the following few slides (view on [Homepage](http://gabyx.github.io/GRSFramework/)):
-<div id="jobWorkflowSlides"></div>
+Executing a configured job with the [HPCJobConfigurator](www.github.ch/gabyx/HPCJobConfigurator) follows the procedure visualized in the following few [slides](https://rawgit.com/gabyx/HPCJobConfigurator/gh-pages/files/HPCJobConfigurationWorkflow.pdf):
+<center>
+<iframe src = "ViewerJS/index.html?page=172#https://rawgit.com/gabyx/HPCJobConfigurator/gh-pages/files/HPCJobConfigurationWorkflow.pdf" width="80%" height="530px" allowfullscreen webkitallowfullscreen></iframe>
+</center>
 
 ## Chute Flow Simulation
 In this example, we are looking at the simulation study in `examples/`  for a chute flow consisting of 1 million spheres as shown in the [videos](#videos).
