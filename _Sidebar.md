@@ -1,0 +1,23 @@
+Table of Contents
+=================
+
+  * [GRSFramework](#grsframework)
+  * [Table of Content](#table-of-content)
+  * [Installation](#installation)
+    * [Dependencies](#dependencies)
+    * [Compiling](#compiling)
+  * [Usage](#usage)
+    * [Activate the GRSFramework:](#activate-the-grsframework)
+    * [Simulating Non-Smooth Rigid Body Dynamics](#simulating-non-smooth-rigid-body-dynamics)
+  * [Examples](#examples)
+    * [Simple Example](#simple-example)
+  * [Videos](#videos)
+  * [Technical Details](#technical-details)
+    * [Scene File Description](#scene-file-description)
+      * [The Scene File Parser](#the-scene-file-parser)
+      * [Units](#units)
+      * [Scene File Validation](#scene-file-validation)
+    * [Multi-Body Simulation File](#multi-body-simulation-file)
+      * [Binary Structure](#binary-structure)
+      * [Endianness](#endianness)
+      * [Getting Information](#getting-information)

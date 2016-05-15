@@ -1,0 +1,2 @@
+To view this wiki, please use [TeX All the Things](https://github.com/emichael/texthings) to render the math properly.
+As well use the Table of Content extension https://github.com/Mottie/GitHub-userscripts to browse through this wiki.
