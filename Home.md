@@ -422,10 +422,12 @@ Executing the job by
 ```bash
 cluster/Launch_GridVelocity-P-9/launch.sh
 ```
-results in a `${MYGLOBALSCRATCH_DIR}/GridVelocity-P-9/GridVelocity-P-9.0/Process_0/converter/output/GridVelocity-P-9` which can be inspected with the java app [hdfview](https://www.hdfgroup.org/products/java/hdfview/):
+results in a HDF5 file `${MYGLOBALSCRATCH_DIR}/GridVelocity-P-9/GridVelocity-P-9.0/Process_0/converter/output/GridVelocity-P-9/GridFileVelocityField.h5` which can be inspected with the java app [hdfview](https://www.hdfgroup.org/products/java/hdfview/):
 <center>
 <img src="https://rawgit.com/wiki/gabyx/GRSFramework/images/HdfviewScreenshot.png">
 </center>
+
+### Rendering the Rigid Body Simulation
 
 
 # Videos
