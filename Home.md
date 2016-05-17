@@ -295,7 +295,7 @@ Executing a configured job with the [HPCJobConfigurator](www.github.ch/gabyx/HPC
 ## Chute Flow Simulation
 In this example, we are looking at the simulation study in `examples/`  for a chute flow consisting of 1 million spheres as shown in the [videos](#videos).
 The mechanical model describing this simple simulation is shown below
-![Mechanical Model and Experiment Setup](images/MechanicalAndExpModel.svg).
+![Mechanical Model and Experiment Setup](https://rawgit.com/wiki/gabyx/GRSFramework/images/MechanicalAndExpModel.svg).
 
 This tutorial shows the use of several tools: simulation of a chute flow setup, extraction and analysis of the simulated data and the 3d rendering of the simulation with the render tool of the `GRSFSimConverter`.
 In this example, we look at the parallel jobs (configurable with the [HPCJobConfigurator](www.github.ch/gabyx/HPCJobConfigurator)) in the folder
