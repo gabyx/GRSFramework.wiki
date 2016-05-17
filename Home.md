@@ -294,9 +294,9 @@ Executing a configured job with the [HPCJobConfigurator](www.github.ch/gabyx/HPC
 
 ## Chute Flow Simulation
 In this example, we are looking at the simulation study in `examples/`  for a chute flow consisting of 1 million spheres as shown in the [videos](#videos).
-The mechanical model describing this simple simulation is shown below
+The mechanical model describing this simple simulation is shown below:
 
-![Mechanical Model and Experiment Setup](https://rawgit.com/wiki/gabyx/GRSFramework/images/MechanicalModel.svg).
+->![Mechanical Model and Experiment Setup](https://rawgit.com/wiki/gabyx/GRSFramework/images/MechanicalModel.svg)<-
 
 This tutorial shows the use of several tools: simulation of a chute flow setup, extraction and analysis of the simulated data and the 3d rendering of the simulation with the render tool of the `GRSFSimConverter`.
 In this example, we look at the parallel jobs (configurable with the [HPCJobConfigurator](www.github.ch/gabyx/HPCJobConfigurator)) in the folder
@@ -399,7 +399,7 @@ configJob -x JobGridVelocityP-9.ini
 ```
 The gridder job `JobGridVelocityP-9.ini` performs the above mentioned data extraction for all states in the [`data/SimState-P-9-0.sim`](#multi-body-simulation-file) file starting from the time when the granular material enters the half-space which is determined by the output of the [analyzer job](analyze-the-simulation) by the linked file `data/StudyEntryData.json`.
 
-The configured job contains now the gridder logic with the OOBB specification of the `800x600x1` grid with output file name `VelocityField.h5` and two `<Extract .../>` specifications which produces the above mentioned velocity gridding and a binary mask which contains `[0,1]` to mark cells which contain at least one body: 
+The configured job contains now the gridder logic with the OOBB specification of the `800x600x1` grid with output file name `VelocityField.h5` and two `<Extract .../>` specifications which produces the above mentioned velocity gridding and a binary mask which contains `[0,1]` to mark cells which contain at least one body:
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <Gridder>
@@ -416,9 +416,6 @@ The configured job contains now the gridder logic with the OOBB specification of
   </Logic>
 <Gridder>
 ```
-
-
-
 
 
 
