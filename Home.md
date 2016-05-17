@@ -398,9 +398,9 @@ export AVALANCHE1M_TREES_STUDY_SIMFOLDER="${GRSF_REPO_DIR}/additional/examples/j
 data/makeAllLinks.sh # make all links in the data folder
 configJob -x JobGridVelocityP-9.ini
 ```
-The gridder job `JobGridVelocityP-9.ini` performs the above mentioned data extraction for all states in the [`data/SimState-P-9-0.sim`](#multi-body-simulation-file) file starting from the time when the granular material enters the half-space which is determined by the output of the [analyzer job](analyze-the-simulation) by the linked file `data/StudyEntryData.json`.
+The gridder job `JobGridVelocityP-9.ini` performs the above mentioned data extraction for all states in the [`data/SimState-P-9-0.sim`](#multi-body-simulation-file) file starting from the time when the granular material enters the half-space. This is determined by the output of the [analyzer job](analyze-the-simulation) by the linked file `data/StudyEntryData.json`.
 
-The configured job contains now the gridder logic with the OOBB specification of the `800x600x1` grid with output file name `VelocityField.h5` and two `<Extract .../>` specifications which produces the above mentioned velocity gridding and a binary mask which contains `[0,1]` to mark cells which contain at least one body:
+The configured job folder contains the grid extraction logic in `cluster/Launch_GridVelocity-P-9.0/GridExtractionLogic.xml`:
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <Gridder>
@@ -417,7 +417,15 @@ The configured job contains now the gridder logic with the OOBB specification of
   </Logic>
 <Gridder>
 ```
-
+ The XML (which has been string replaced by the HPCJobConfigurator) specifies the OOBB specification of the `800x600x1` grid with output file name `VelocityField.h5` and two `<Extract .../>` specifications which produces the above mentioned velocity gridding and a binary mask which contains `[0,1]` to mark cells which contain at least one body.
+Executing the job by
+```bash
+cluster/Launch_GridVelocity-P-9/launch.sh
+```
+results in a `${MYGLOBALSCRATCH_DIR}/GridVelocity-P-9/GridVelocity-P-9.0/Process_0/converter/output/GridVelocity-P-9` which can be inspected with the java app [hdfview](https://www.hdfgroup.org/products/java/hdfview/):
+<center>
+<img src="https://rawgit.com/wiki/gabyx/GRSFramework/images/HdfviewScreenshot.png">
+</center>
 
 
 # Videos
