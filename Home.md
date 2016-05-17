@@ -636,11 +636,13 @@ In the simulation & playback state:
 | <kbd>**M**</kbd>,<kbd>**N**</kbd>                                      | Decrease time scale. A time scale of 1.0 results in simualting in real-time if in *Realtime* simulation mode or in *playback* state. |
 
 In the *playback* state:
+
 | Key | Function |
 | :---: | :--- |
 | <kbd>**3**</kbd> | Show/Hide GUI overlay. |
 
 In the *simulation* state:
+
 | Key | Function |
 | :---: | :--- |
 | <kbd>**2**</kbd> | Change simulation mode (*Record*/*Realtime*). Record simulates as fast as possible, The mode *Realtime* simulates according to the set time scale in the left upper overlay. |
