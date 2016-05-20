@@ -433,7 +433,7 @@ The (GridExtractor)[] contains several extractors (`<Extract>` tag in XML) insid
 So far the  (GridExtractor)[] class only registers the body with max z-component. It is to say that the design of the gridder tool is not carefully thought out, but should serve as a starting point for a refactoring.
 
 ### Rendering the Rigid Body Simulation
-Rendering a large-scale rigid body simulation is far from easy. If you have your own numerical code for your simulation and just want to use this rendering procedure, you can certainly do so by learning the following demonstrative procedure and using an own specific implementation of [SimFileConverter]() also used for the rendering tool of the `GRSFSimConverter`. The rendering process has been performed by using [Blender 2.76](https://www.blender.org/) and the [Ribmosaic](https://github.com/gabyx/RIBMosaic.git) for the scene modeling and its corresponding RIB export. [Renderman Interface Bytestream](https://renderman.pixar.com/view/rispec/) (RIB) is Pixar's scene description language which has become a standard in the rendering community.
+Rendering a large-scale rigid body simulation is far from easy. If you have your own numerical code for your simulation and just want to use this rendering procedure, you can certainly do so by learning the following demonstrative procedure and using an own specific implementation of [SimFileConverter]() also used for the rendering tool of the `GRSFSimConverter`. The rendering process has been performed by using [Blender 2.76](https://www.blender.org/) and the [Ribmosaic](https://github.com/gabyx/RIBMosaic.git) plugin for the scene modeling and its corresponding RIB export. [Renderman Interface Bytestream](https://renderman.pixar.com/view/rispec/) (RIB) is Pixar's scene description language which has become a standard in the rendering community.
 To render the rigid body simulation, the scene is modeled in Blender and exported as RIB files (text files or gzipped text files).
 The scene contains certain `ReadArchive` command hooks which will include RIB description for the granular material we simulated. To provide the RIB description of the granular material, the renderer tool of the `GRSFSimConverter` is used to generate the output by an execution node graph as for the [analyzer](#analyze-the-simulation) and [gridder tool](#gridding-the-simulation-output).
 For our rendering, we used [Pixar's free non-commercial Renderman](https://renderman.pixar.com/view/non-commercial-renderman) version 20.7.
@@ -457,7 +457,9 @@ mkdir output
 prman -checkpoint 1m -p archives/Frame-0000.rib
 ```  
 which will render to the following [EXR](https://de.wikipedia.org/wiki/OpenEXR) file `output/Frame-0000.exr`:
-![Render Test Scene Static Far](https://rawgit.com/wiki/gabyx/GRSFramework/images/)
+<center>
+<img src="https://rawgit.com/wiki/gabyx/GRSFramework/images/RenderTest.png">
+</center>
 Of course, the granular material is not yet rendered since there is a RIB archive `R12001 {ERROR}   File GranularMaterial-f-0.rib cannot be opened by RiReadArchive.` which is not found. This missing archive is produced by the render tool in `GRSFSimConverter`. The scene description (spherical geometry + position + shader) for the granular material sums up to about 100mb per frame.
 
 #### The Render Job
