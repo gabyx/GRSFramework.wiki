@@ -436,7 +436,7 @@ So far the  (GridExtractor)[] class only registers the body with max z-component
 Rendering a large-scale rigid body simulation is far from easy. If you have your own numerical code for your simulation and just want to use this rendering procedure, you can certainly do so by learning the following demonstrative procedure and using an own specific implementation of [SimFileConverter]() also used for the rendering tool of the `GRSFSimConverter`. The rendering process has been performed by using [Blender 2.76](https://www.blender.org/) and the [Ribmosaic](https://github.com/gabyx/RIBMosaic.git) for the scene modeling and its corresponding RIB export. [Renderman Interface Bytestream](https://renderman.pixar.com/view/rispec/) (RIB) is Pixar's scene description language which has become a standard in the rendering community.
 To render the rigid body simulation, the scene is modeled in Blender and exported as RIB files (text files or gzipped text files).
 The scene contains certain `ReadArchive` command hooks which will include RIB description for the granular material we simulated. To provide the RIB description of the granular material, the renderer tool of the `GRSFSimConverter` is used to generate the output by an execution node graph as for the [analyzer](#analyze-the-simulation) and [gridder tool](#gridding-the-simulation-output).
-For our rendering, we used [Pixar's free non-commercial Renderman](https://renderman.pixar.com/view/non-commercial-renderman).
+For our rendering, we used [Pixar's free non-commercial Renderman](https://renderman.pixar.com/view/non-commercial-renderman) version 20.7.
 
 The render job we will look at in the following can be found in
 ```bash
@@ -446,7 +446,7 @@ cd examples/jobs/simulationStudies/avalanche1M-Tree-SimStudy/renderJob
 #### Modeling the Scene
 You can either use the [Ribmosaic](https://github.com/gabyx/RIBMosaic.git) Blender plugin (which is what we used in this demo, produces a RIB compliant export) or the newer [PRMan-for-Blender plugin](https://github.com/bsavery/PRMan-for-Blender) which is the way to go in the future (when using Pixar Renderman) since it includes nodes to design your shaders based on the novel [RIS](https://renderman.pixar.com/resources/current/RenderMan/risOverview.html) technique. The newer plugin is also able to export RIB files and probably add certain `ReadArchive` hooks to include the granular material description.
 
-The blender files of the scene for the chute flow simulation can be found in `scene/blender/scene.blend`. There is a test file `scene/blender/sceneRendermanTest.blend` which uses the newer plugin. This file is however only for testing RIS shader settings. The file `scene/blender/scene.blend` was used to produce RIB animations (a RIB file for each video frame) in the folder `scene/blender/usableRIBSequence` for different cameras. All `Frame-####·rib` in these folders can be straight forward handed to the `prman` executable and will render a 3d scene of the chute flow simulation without the granular material.
+The blender files of the scene for the chute flow simulation can be found in `scene/blender/scene.blend`. There is a test file `scene/blender/sceneRendermanTest.blend` which uses the newer plugin. This file is however only for testing RIS shader settings. The Blender file `scene/blender/scene.blend` was used to produce RIB animations (a RIB file for each video frame). The RIB output can be found in the folder `scene/blender/usableRIBSequence` for different cameras. All `Frame-####·rib` in these folders can be straight forward handed to the `prman` executable and will render a 3d scene of the chute flow simulation without the granular material.
 
 For a small working example, execute
 ```bash
@@ -456,12 +456,27 @@ Option "searchpath" "string texture" [ "@:../../textures" ]' > SearchPath.rib  #
 mkdir output
 prman -checkpoint 1m -p archives/Frame-0000.rib
 ```  
-will render to the following [EXR](https://de.wikipedia.org/wiki/OpenEXR) file `output/Frame-0000.exr`:
+which will render to the following [EXR](https://de.wikipedia.org/wiki/OpenEXR) file `output/Frame-0000.exr`:
 ![Render Test Scene Static Far](https://rawgit.com/wiki/gabyx/GRSFramework/images/)
-Of course, the granular material are not yet rendered since there is a RIB archive `R12001 {ERROR}   File GranularMaterial-f-0.rib cannot be opened by RiReadArchive.` not found. These archive is produced by the render tool in `GRSFSimConverter`. 
+Of course, the granular material is not yet rendered since there is a RIB archive `R12001 {ERROR}   File GranularMaterial-f-0.rib cannot be opened by RiReadArchive.` which is not found. This missing archive is produced by the render tool in `GRSFSimConverter`. The scene description (spherical geometry + position + shader) for the granular material sums up to about 100mb per frame.
 
+#### The Render Job
+The render job consists of a tool pipeline where each work item is rendering one frame. Rendering one frame consists of producing the RIB file for the granular material and afterwards rendering the scene with Pixar Renderman.
 
-
+Configure the job for one process (see this [section](#job-configuration-on-hpc-cluster)) by
+```bash
+cd examples/jobs/simulationStudies/avalanche1M-Tree-SimStudy/renderJob/
+export AVALANCHE1M_TREES_STUDY_SIMFOLDER="${GRSF_REPO_DIR}/additional/examples/jobs/simulationStudies/simulations/avalanche1M-Tree-SimStudy"
+data/makeAllLinks.sh # make all links in the data folder
+export PRMAN_NTHREADS=4 # number of threads to use for prman process (use only 1 on cluster)
+configJob -x JobRender-P-9-StaticFarTest.ini -p 1
+```
+Launch the render job by
+```bash
+cluster/Launch_MyRenderJob-P-9StaticFarTest.0/launch.sh
+```
+This rendering will render only the frame with index 2 of the `data/SimState-P-9-0.sim` (see settings in `JobRender-P-9-StaticFarTest.ini`) and will take some time.
+You can look in to the `$MYLOCALSCRATCH_DIR` while the render job is running and see the ouput of the converter which produced a file `GranularMaterial-f-2.rib`.
 
 # Videos
 <div id="videos-placeholder"></div>
