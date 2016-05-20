@@ -398,9 +398,9 @@ export AVALANCHE1M_TREES_STUDY_SIMFOLDER="${GRSF_REPO_DIR}/additional/examples/j
 data/makeAllLinks.sh # make all links in the data folder
 configJob -x JobGridVelocityP-9.ini
 ```
-The gridder job `JobGridVelocityP-9.ini` performs the above mentioned data extraction for all states in the [`data/SimState-P-9-0.sim`](#multi-body-simulation-file) file starting from the time when the granular material enters the half-space. This is determined by the output of the [analyzer job](analyze-the-simulation) by the linked file `data/StudyEntryData.json`.
+The gridder job `JobGridVelocityP-9.ini` performs the above mentioned data extraction for all states in the [`data/SimState-P-9-0.sim`](#multi-body-simulation-file) file starting from the time when the granular material enters the half-space. This is determined by the output of the [analyzer job](analyze-the-simulation) by the linked file `data/StudyEntryData.json`. Since we do not have all states inside the `.sim` file of the parameter study P-9 for this demo, the relevant stub file is `data/StudyEntryDataP-9Test.json`.
 
-The configured job folder contains the grid extraction logic in `cluster/Launch_GridVelocity-P-9.0/GridExtractionLogic.xml`:
+The configured job folder contains the string-replaced grid extraction logic XML in `cluster/Launch_GridVelocity-P-9.0/GridExtractionLogic.xml`:
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <Gridder>
@@ -414,10 +414,11 @@ The configured job folder contains the grid extraction logic in `cluster/Launch_
         <Extract type="TransVelProj2D" name="velocity" indices="0 1" transformToGridCoords="true"/>
         <Extract type="BodyMask" name="mask"/>
     </GridExtraction>
+    <!--... more grids of type <GridExtraction> -->
   </Logic>
 <Gridder>
 ```
- The XML (which has been string replaced by the HPCJobConfigurator) specifies the OOBB specification of the `800x600x1` grid with output file name `VelocityField.h5` and two `<Extract .../>` specifications which produces the above mentioned velocity gridding and a binary mask which contains `[0,1]` to mark cells which contain at least one body.
+ The XML above specifies the OOBB specification of the `800x600x1` grid with output file name `VelocityField.h5` and two `<Extract .../>` specifications which produces the above mentioned velocity gridding and a binary mask which contains `[0,1]` to mark cells which contain at least one body.
 Executing the job by
 ```bash
 cluster/Launch_GridVelocity-P-9/launch.sh
@@ -427,7 +428,39 @@ results in a HDF5 file `${MYGLOBALSCRATCH_DIR}/GridVelocity-P-9/GridVelocity-P-9
 <img src="https://rawgit.com/wiki/gabyx/GRSFramework/images/HdfviewScreenshot.png">
 </center>
 
+Extending the gridder tool of the `GRSFSimConverter`, can be done by looking at the (GridderConverter)[] class which parses and sets up a list of (GridExtractor)[] visitors (`<GridExtraction>` tag in XML) which are then handed to the convert function inherited from also from [SimFileConverter]().
+The (GridExtractor)[] contains several extractors (`<Extract>` tag in XML) inside (GridExtractionSettings)[] which can be extended by other fany extractions.
+So far the  (GridExtractor)[] class only registers the body with max z-component. It is to say that the design of the gridder tool is not carefully thought out, but should serve as a starting point for a refactoring.
+
 ### Rendering the Rigid Body Simulation
+Rendering a large-scale rigid body simulation is far from easy. If you have your own numerical code for your simulation and just want to use this rendering procedure, you can certainly do so by learning the following demonstrative procedure and using an own specific implementation of [SimFileConverter]() also used for the rendering tool of the `GRSFSimConverter`. The rendering process has been performed by using [Blender 2.76](https://www.blender.org/) and the [Ribmosaic](https://github.com/gabyx/RIBMosaic.git) for the scene modeling and its corresponding RIB export. [Renderman Interface Bytestream](https://renderman.pixar.com/view/rispec/) (RIB) is Pixar's scene description language which has become a standard in the rendering community.
+To render the rigid body simulation, the scene is modeled in Blender and exported as RIB files (text files or gzipped text files).
+The scene contains certain `ReadArchive` command hooks which will include RIB description for the granular material we simulated. To provide the RIB description of the granular material, the renderer tool of the `GRSFSimConverter` is used to generate the output by an execution node graph as for the [analyzer](#analyze-the-simulation) and [gridder tool](#gridding-the-simulation-output).
+For our rendering, we used [Pixar's free non-commercial Renderman](https://renderman.pixar.com/view/non-commercial-renderman).
+
+The render job we will look at in the following can be found in
+```bash
+cd examples/jobs/simulationStudies/avalanche1M-Tree-SimStudy/renderJob
+```
+
+#### Modeling the Scene
+You can either use the [Ribmosaic](https://github.com/gabyx/RIBMosaic.git) Blender plugin (which is what we used in this demo, produces a RIB compliant export) or the newer [PRMan-for-Blender plugin](https://github.com/bsavery/PRMan-for-Blender) which is the way to go in the future (when using Pixar Renderman) since it includes nodes to design your shaders based on the novel [RIS](https://renderman.pixar.com/resources/current/RenderMan/risOverview.html) technique. The newer plugin is also able to export RIB files and probably add certain `ReadArchive` hooks to include the granular material description.
+
+The blender files of the scene for the chute flow simulation can be found in `scene/blender/scene.blend`. There is a test file `scene/blender/sceneRendermanTest.blend` which uses the newer plugin. This file is however only for testing RIS shader settings. The file `scene/blender/scene.blend` was used to produce RIB animations (a RIB file for each video frame) in the folder `scene/blender/usableRIBSequence` for different cameras. All `Frame-####·rib` in these folders can be straight forward handed to the `prman` executable and will render a 3d scene of the chute flow simulation without the granular material.
+
+For a small working example, execute
+```bash
+cd examples/jobs/simulationStudies/avalanche1M-Tree-SimStudy/renderJob/scene/blender/usableRIBSequence/scene-staticFar
+echo 'Option "searchpath" "string archive" [ "@:.:archives:archives/worlds:archives/lights:archives/objects:archives/objects/geometry:archives/objects/materials:../../materials" ]
+Option "searchpath" "string texture" [ "@:../../textures" ]' > SearchPath.rib  # make search path for all files (only for test purposes here)
+mkdir output
+prman -checkpoint 1m -p archives/Frame-0000.rib
+```  
+will render to the following [EXR](https://de.wikipedia.org/wiki/OpenEXR) file `output/Frame-0000.exr`:
+![Render Test Scene Static Far](https://rawgit.com/wiki/gabyx/GRSFramework/images/)
+Of course, the granular material are not yet rendered since there is a RIB archive `R12001 {ERROR}   File GranularMaterial-f-0.rib cannot be opened by RiReadArchive.` not found. These archive is produced by the render tool in `GRSFSimConverter`. 
+
+
 
 
 # Videos
