@@ -716,3 +716,6 @@ The framework, by default, compiles with all asserts enabled. All simulations in
 ## Signal Handling
 All applications have signal handlers installed which listen to `SIGINT` and `SIGUSR2` and terminate itself on the receive of such a signal. The signal `SIGUSR2` has been used for jobs on the Euler/Brutus cluster at ETH Zurich to successfully terminate a simulation when the batch system requests the job to terminate due to the run time limit (mostly 10 minutes prior to `SIGKILL`).
 Signal handling is implemented in [ApplicationSignalHandler.hpp](https://github.com/gabyx/GRSFramework/tree/master/common/include/GRSF/common/ApplicationSignalHandler.hpp).
+
+# References
+See the [thesis]() of G. Nützi (available soon)
