@@ -584,10 +584,10 @@ amounts to `addBytesSize = 0` bytes.
 amounts to `addBytesSize = 4` bytes.
 
 ##### AddBytes Type 2: `PROCESS_MATERIAL`
-| Size / Type                                          | Description                                 |
-|:---------------------------------------------------- |: ------------------------------------------ |
-| `1 / unsigned int (RankIdType)`                      | the process rank to which this body belongs |
-| `1 / unsigned int (RigidBodyBase::BodyMaterialType)` | the material id assigned to this body.      |
+| Size / Type                                           | Description                                  |
+|:----------------------------------------------------- |:-------------------------------------------  |
+| `1 / unsigned int (RankIdType)`                       | the process rank to which this body belongs  |
+| `1 / unsigned int (RigidBodyBase::BodyMaterialType)`  | the material id assigned to this body.       |
 
 amounts to `addBytesSize = 8` bytes.
 
