@@ -658,17 +658,14 @@ which will output something like:
 
 ## Graphical User Interface
 The graphical user interface an be launched by for example by:
-
 ```bash
 cd <path-to-GRSFramework-repository>
 source ./activate
 GOSIMS
 run_simgui -s examples/simple/SceneFileFunnel.xml -m ../projects/media/
 ```
-
-which results in:
-
-[![Screen Shot of SceneFileFunnel.xml](https://rawgit.com/wiki/gabyx/GRSFramework/images/SimpleExampleScreenShot.png)](https://player.vimeo.com/video/161632565)
+which [results in](https://rawgit.com/wiki/gabyx/GRSFramework/images/SimpleExampleScreenShot.png)](https://player.vimeo.com/video/161632565):
+<iframe src="https://player.vimeo.com/video/161632565" width="100%" height="436" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
 
 ### Keyboard Bindings
 In the simulation & playback state:
