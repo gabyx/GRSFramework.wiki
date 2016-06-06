@@ -22,7 +22,7 @@ Compiling the rigid body simulators `GRSFSim`, `GRSFSimGUI`, `GRSFSimMPI` and th
 
 ## Dependencies
 To compile the framework, the following dependencies need to be installed as well:
-- **GRSFSim**: 
+- **GRSFSim**:
     - [boost](www.boost.org): version > 1.58 , tested with 1.58
     - [ApproxMVBB](https://github.com/gabyx/ApproxMVBB): source code only
     - [pugixml](www.pugixml.org): version > 1.6, tested with 1.6
@@ -30,7 +30,7 @@ To compile the framework, the following dependencies need to be installed as wel
     - [meta](https://github.com/ericniebler/meta)
     - [Assimp](https://github.com/assimp/assimp): version > 3.0, tested with 3.0)
 - **GRSFSimGUI** (additional to `GRSFSim`):
-    - [Ogre](www.ogre3d.org): version 1.9, tested with 1.9 
+    - [Ogre](www.ogre3d.org): version 1.9, tested with 1.9
     - [OIS](https://github.com/wgois/OIS)
 - **GRSFSimMPI** (additional to `GRSFSim`):
     - [OpenMPI](https://github.com/open-mpi/ompi-release): version > 1.5, tested with 1.5 and 1.6, MPI standard 3.0
@@ -667,7 +667,7 @@ source ./activate
 GOSIMS
 run_simgui -s examples/simple/SceneFileFunnel.xml -m ../projects/media/
 ```
-which [results in](https://rawgit.com/wiki/gabyx/GRSFramework/images/SimpleExampleScreenShot.png)](https://player.vimeo.com/video/161632565):
+which [results in](https://player.vimeo.com/video/161632565):
 <iframe src="https://player.vimeo.com/video/161632565" width="100%" height="436" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
 
 ### Keyboard Bindings
