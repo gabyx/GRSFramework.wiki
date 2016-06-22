@@ -11,8 +11,6 @@ G. Nützi, *Non-smooth Granular Rigid Body Dynamics with Applications to Chute F
 ![Deps](https://img.shields.io/badge/dependencies-Ogre,%20boost,Assimp,%20MPI,%20HDF5,%20eigen3,%20pugixml,%20meta,%20ApproxMVBB,%20CudaFramework,%20pythony-blue.svg)  
 ![System](https://img.shields.io/badge/system-linux,osx,{windows}-lightgrey.svg)
 
-[Homepage](http://gabyx.github.io/GRSFramework/)
-
 <p>
 <img src="https://rawgit.com/wiki/gabyx/GRSFramework/images/banner.svg">
 </p>
