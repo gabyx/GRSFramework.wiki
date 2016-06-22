@@ -717,8 +717,8 @@ The framework, by default, compiles with all asserts enabled. All simulations in
 All applications have signal handlers installed which listen to `SIGINT` and `SIGUSR2` and terminate itself on the receive of such a signal. The signal `SIGUSR2` has been used for jobs on the Euler/Brutus cluster at ETH Zurich to successfully terminate a simulation when the batch system requests the job to terminate due to the run time limit (mostly 10 minutes prior to `SIGKILL`).
 Signal handling is implemented in [ApplicationSignalHandler.hpp](https://github.com/gabyx/GRSFramework/tree/master/common/include/GRSF/common/ApplicationSignalHandler.hpp).
 
-## Primer on Linear Algebra in Mechanics
-Appendix *Linear Algebra in Mechanics* in the [thesis](http://dx.doi.org/10.3929/ethz-a-010662262) is warmly recommended and gives a brief summary for linear algebra related topics used in dynamics such as coordinate transformation, rotations, dual space, inner product, metric etc. 
+## Linear Algebra in Mechanics
+Appendix *Linear Algebra in Mechanics* in the [thesis](http://dx.doi.org/10.3929/ethz-a-010662262) is warmly recommended and gives a brief summary for linear algebra related topics used in dynamics such as coordinate transformation, rotations, dual space, inner product, metric etc.
 
 # References
 G. Nützi, *Non-smooth Granular Rigid Body Dynamics with Applications to Chute Flows*, PhD Thesis, ETH Zurich, Switzerland, 2016, DOI: [10.3929/ethz-a-010662262](http://dx.doi.org/10.3929/ethz-a-010662262)
