@@ -4,6 +4,7 @@
 This framework was developed by Gabriel Nützi for studying granular rigid body dynamics in the group of Ch. Glocker at the institute for mechanical systems at the ETH Zurich. This work is based on the thesis:
 
 G. Nützi, *Non-smooth Granular Rigid Body Dynamics with Applications to Chute Flows*, PhD Thesis, ETH Zurich, Switzerland, 2016, DOI: [10.3929/ethz-a-010662262](http://dx.doi.org/10.3929/ethz-a-010662262)
+(aux. pdf [download](http://e-collection.library.ethz.ch/eserv/eth:49175/eth-49175-01.pdf))
 
 ![BuildStatus](https://travis-ci.org/gabyx/GRSFramework.svg?branch=master)
 
@@ -722,3 +723,4 @@ Appendix *Linear Algebra in Mechanics* in the [thesis](http://dx.doi.org/10.3929
 
 # References
 G. Nützi, *Non-smooth Granular Rigid Body Dynamics with Applications to Chute Flows*, PhD Thesis, ETH Zurich, Switzerland, 2016, DOI: [10.3929/ethz-a-010662262](http://dx.doi.org/10.3929/ethz-a-010662262)
+(aux. pdf [download](http://e-collection.library.ethz.ch/eserv/eth:49175/eth-49175-01.pdf))
