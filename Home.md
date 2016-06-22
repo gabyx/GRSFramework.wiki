@@ -718,7 +718,7 @@ All applications have signal handlers installed which listen to `SIGINT` and `SI
 Signal handling is implemented in [ApplicationSignalHandler.hpp](https://github.com/gabyx/GRSFramework/tree/master/common/include/GRSF/common/ApplicationSignalHandler.hpp).
 
 ## Primer on Linear Algebra in Mechanics
-Appendix *Linear Algebra in Mechanics* in the [thesis](http://dx.doi.org/10.3929/ethz-a-010662262) is warmly recommended and gives a brief summary for linear algebra related topics (transformation,rotations,dual space, metric, inner product etc.) used in dynamics.
+Appendix *Linear Algebra in Mechanics* in the [thesis](http://dx.doi.org/10.3929/ethz-a-010662262) is warmly recommended and gives a brief summary for linear algebra related topics used in dynamics such as coordinate transformation, rotations, dual space, inner product, metric etc. 
 
 # References
 G. Nützi, *Non-smooth Granular Rigid Body Dynamics with Applications to Chute Flows*, PhD Thesis, ETH Zurich, Switzerland, 2016, DOI: [10.3929/ethz-a-010662262](http://dx.doi.org/10.3929/ethz-a-010662262)
