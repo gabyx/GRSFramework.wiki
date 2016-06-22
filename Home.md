@@ -1,8 +1,8 @@
 # GRSFramework
 **Granular Rigid Body Simulation Framework**: efficient research tools to simulate **non-smooth** granular rigid body dynamics.
 
-This framework was developed by Gabriel Nützi for studying granular rigid body dynamics in the group of Ch. Glocker at the institute for mechanical systems at the ETH Zurich.
-This work is based on the thesis: [G. Nützi, *Non-smooth Granular Rigid Body Dynamics with Applications to Chute Flows*, PhD Thesis, ETH Zurich, Switzerland, DOI: 10.3929/ethz-a-010662262](http://dx.doi.org/10.3929/ethz-a-010662262)
+This framework was developed by Gabriel Nützi for studying granular rigid body dynamics in the group of Ch. Glocker at the institute for mechanical systems at the ETH Zurich. This work is based on the thesis:
+G. Nützi, *Non-smooth Granular Rigid Body Dynamics with Applications to Chute Flows*, PhD Thesis, ETH Zurich, Switzerland, 2016, DOI: [10.3929/ethz-a-010662262](http://dx.doi.org/10.3929/ethz-a-010662262)
 
 ![BuildStatus](https://travis-ci.org/gabyx/GRSFramework.svg?branch=master)
 
@@ -719,4 +719,4 @@ All applications have signal handlers installed which listen to `SIGINT` and `SI
 Signal handling is implemented in [ApplicationSignalHandler.hpp](https://github.com/gabyx/GRSFramework/tree/master/common/include/GRSF/common/ApplicationSignalHandler.hpp).
 
 # References
-[G. Nützi, *Non-smooth Granular Rigid Body Dynamics with Applications to Chute Flows*, PhD Thesis, ETH Zurich, Switzerland, DOI: 10.3929/ethz-a-010662262](http://dx.doi.org/10.3929/ethz-a-010662262)
+G. Nützi, *Non-smooth Granular Rigid Body Dynamics with Applications to Chute Flows*, PhD Thesis, ETH Zurich, Switzerland, 2016, DOI: [10.3929/ethz-a-010662262](http://dx.doi.org/10.3929/ethz-a-010662262)
