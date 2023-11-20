@@ -5,7 +5,7 @@ This framework was developed by Gabriel Nützi for studying granular rigid body 
 
 > G. Nützi, *Non-smooth Granular Rigid Body Dynamics with Applications to Chute Flows*, PhD Thesis, ETH Zurich, Switzerland, 2016, DOI: > [10.3929/ethz-a-010662262](http://dx.doi.org/10.3929/ethz-a-010662262)
 
-![BuildStatus](https://travis-ci.org/gabyx/GRSFramework.svg?branch=master)
+![BuildStatus](https://app.travis-ci.com/gabyx/ExecutionGraph.svg?branch=master)
 
 ![C++](https://img.shields.io/badge/c%2B%2B-11/14-green.svg)  
 ![Deps](https://img.shields.io/badge/dependencies-Ogre,%20boost,Assimp,%20MPI,%20HDF5,%20eigen3,%20pugixml,%20meta,%20ApproxMVBB,%20CudaFramework,%20pythony-blue.svg)  
