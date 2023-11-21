@@ -23,26 +23,46 @@ Use also the TOC extension https://github.com/Mottie/GitHub-userscripts to brows
 # Videos
 
 <table>
-<tr>
-<td width="50%">
-   <a href="https://player.vimeo.com/video/160352926?title=0&byline=0"><img src="https://vumbnail.com/160352926.png" width="100%"></a>
-    <span>Coloring: Velocity</span>
-</td>
-<td width="50%">
-   <a href="https://player.vimeo.com/video/160352927?title=0&byline=0"><img src="https://vumbnail.com/160352927.png" width="100%"></a>
-    <span>Coloring: Process Domain</span>
-</td>
-</tr>
-<tr>
-<td width="50%">
-   <a href="https://player.vimeo.com/video/160352928?title=0&byline=0"><img src="https://vumbnail.com/160352928.png" width="100%"></a>
-    <span>Coloring: Random</span>
-</td>
-<td width="50%">
-   <a href="https://player.vimeo.com/video/160352925?title=0&byline=0"><img src="https://vumbnail.com/160352925.png" width="100%"></a>
-    <span>Coloring: Velocity</span>
-</td>
-</tr>
+  <tr>
+    <td width="50%">
+      <!-- https://player.vimeo.com/video/160352926?title=0&byline=0 -->
+      <a href="https://gabyx.github.com/GRSFramework/video-1.html"
+        ><img
+          src="https://raw.githubusercontent.com/gabyx/GRSFramework/gh-pages/videos/Avalanche-P-9Tracking.png"
+          width="100%"
+      /></a>
+      <span>Coloring: Velocity</span>
+    </td>
+    <td width="50%">
+      <!-- https://player.vimeo.com/video/160352927?title=0&byline=0 -->
+      <a href="https://gabyx.github.com/GRSFramework/video-2.html"
+        ><img
+          src="https://raw.githubusercontent.com/gabyx/GRSFramework/gh-pages/videos/Avalanche-P-9StaticFarProcs.png"
+          width="100%"
+      /></a>
+      <span>Coloring: Process Domain</span>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <!-- https://player.vimeo.com/video/160352928?title=0&byline=0 -->
+      <a href="https://gabyx.github.com/GRSFramework/video-3.html"
+        ><img
+          src="https://raw.githubusercontent.com/gabyx/GRSFramework/gh-pages/videos/Avalanche-P-9CloseUpColored.png"
+          width="100%"
+      /></a>
+      <span>Coloring: Random</span>
+    </td>
+    <td width="50%">
+      <!-- https://player.vimeo.com/video/160352925?title=0&byline=0 -->
+      <a href="https://gabyx.github.com/GRSFramework/video-4.html"
+        ><img
+          src="https://raw.githubusercontent.com/gabyx/GRSFramework/gh-pages/videos/SimVsCIV-VelocityMag-P-9.png"
+          width="100%"
+      /></a>
+      <span>Coloring: Velocity</span>
+    </td>
+  </tr>
 </table>
 
 **Chute flow simulation & experiment with 1 million spheres:**
@@ -70,7 +90,7 @@ To compile the framework, the following dependencies need to be installed as wel
   - [Assimp](https://github.com/assimp/assimp): version > 3.0, tested with 3.0)
 - **GRSFSimGUI** (additional to `GRSFSim`):
   - [Ogre](www.ogre3d.org): version 1.9, tested with 1.9
-  - [OIS](https://github.com/wgois/OIS)
+  - [IS](https://github.com/wgois/IS)
 - **GRSFSimMPI** (additional to `GRSFSim`):
   - [OpenMPI](https://github.com/open-mpi/ompi-release): version > 1.5, tested with 1.5 and 1.6, MPI standard 3.0
 - **GRSFConverter** (additional to `GRSFSim`):
@@ -148,7 +168,7 @@ The converter `GRSFConverter` ( execute `run_simconv`) is a tool which implement
 
 ## Simple Example
 
-For a simple demonstration of the framework, the following example goes through the most important aspects. For perfoming simulations, activate the handy Bash aliases and change the directory to the simulation folder:
+For a simple demonstration of the framework, the following example goes through the most important aspects. For performing simulations, activate the handy Bash aliases and change the directory to the simulation folder:
 
 ```bash
 cd <path-to-GRSFramework-repository>
@@ -255,7 +275,7 @@ The settings and features available in the XML scene file description is best de
 
 Scene objects are specified in `<RigidBodies>` groups which hold a certain amount of rigid body instances.
 
-The sepcifications in `<Geometry>` or the dynamic properties (mass, inertia, initial conditions) in `<DynamicProperties>` mostly have an attribute `distribute` to specify how the properties are generated for all body instances in this group. For the group with `groupId="0"` in the above scene file, global geometry ids are randomly generated for their geometry specifications over all 700 bodies (`<GlobalGeomId distribute="random"` .../>`). The advantage for global geometries is, that they are instanced in each process (for a parallel simulations) and therefore do not need to be communicated among the processes when bodies are changing process domain during simulation.
+The specifications in `<Geometry>` or the dynamic properties (mass, inertia, initial conditions) in `<DynamicProperties>` mostly have an attribute `distribute` to specify how the properties are generated for all body instances in this group. For the group with `groupId="0"` in the above scene file, global geometry ids are randomly generated for their geometry specifications over all 700 bodies (`<GlobalGeomId distribute="random"` .../>`). The advantage for global geometries is, that they are instanced in each process (for a parallel simulations) and therefore do not need to be communicated among the processes when bodies are changing process domain during simulation.
 
 In the above file, all global geometries are generated by statements inside `<GlobalGeometries>` such as
 
@@ -271,7 +291,7 @@ which generates 10 global sphere instances with a uniformly distributed radius b
 
 The initial position (`<InitialPosition>`) for the group with `groupId="0"` specifies a grid initialization which stacks all rigid bodies in this group on a `10 x 10 x ?` grid (with some applied position jitter) with grid distance `0.03` where the grid is translated by `[0,0,0.8]` meters.
 
-The initial condition for the velocities for the group with `groupId="0"` are specified by specifying translational and rotational velocities (`type="transrot"`) . All `<Vel>` specifiations inside `<InitialVelocity>` are applied linearly over all body instances in this group and since only one (to few for all 700 bodies) velocity specification `<Vel>` is given, this single initial condition is applied for all bodies.
+The initial condition for the velocities for the group with `groupId="0"` are specified by specifying translational and rotational velocities (`type="transrot"`) . All `<Vel>` specifications inside `<InitialVelocity>` are applied linearly over all body instances in this group and since only one (to few for all 700 bodies) velocity specification `<Vel>` is given, this single initial condition is applied for all bodies.
 
 ### Python Visualizations
 
@@ -320,9 +340,9 @@ Execute the `makeAllLinks.sh` in the `data` folder
 ```
 
 to link the `media` folder, copy the additional initial condition [`SimState.sim`](#multi-body-simulation-file) and the [`SceneFileFunnel.xml`](https://github.com/gabyx/GRSFramework/blob/master/simulations/examples/simple/SceneFileFunnel.xml).
-Since a cluster job might use (not in this particular example) lots of different resources from all over the place, it is recommended that the [`Job.ini`](https://github.com/gabyx/GRSFramework/blob/master/simulations/examples/jobs/simple/Job.ini) file, which discribes the job, should only use path strings pointing to the data folder.
+Since a cluster job might use (not in this particular example) lots of different resources from all over the place, it is recommended that the [`Job.ini`](https://github.com/gabyx/GRSFramework/blob/master/simulations/examples/jobs/simple/Job.ini) file, which describes the job, should only use path strings pointing to the data folder.
 Running the alias `configJob` again, successfully configures two successive jobs in `cluster/Launch_SimpleJob.0` and `cluster/Launch_SimpleJob.1`.
-Note that the scene file XML in the second configured job folder `cluster/Launch_SimpleJob.1` has been setup such that the simulation continues from the last state of the simulation file output `SimState.sim` of the first job `cluster/Launch_SimpleJob.0`. This is achieved by using a special template configurator as sepcified in the `Job.ini` file:
+Note that the scene file XML in the second configured job folder `cluster/Launch_SimpleJob.1` has been setup such that the simulation continues from the last state of the simulation file output `SimState.sim` of the first job `cluster/Launch_SimpleJob.0`. This is achieved by using a special template configurator as specified in the `Job.ini` file:
 
 ```ini
 [Templates]
@@ -356,7 +376,7 @@ kill -USR2 -$(pgrep launch.sh)
 ```
 
 Note the minus in front of the process id returned by `$(pgrep launch.sh)`.
-The above is also what the [LSF](https://en.wikipedia.org/wiki/Platform_LSF) batch system does when it notifies the job (mostly 10 minutes) before its runtime limit. The command `mpirun` of OpenMPI so far forwards `SIGUSR2`, thus the script `process.sh` ignores additional signals when `SIGUSR2/SIGINT` is catched. The command `mpirun` also forwards `SIGINT` but behaves [differently](https://www.open-mpi.org/doc/v1.8/man1/mpirun.1.php#toc15). It waits a bit and then sends `SIGKILL` which might terminate the cleanup routine if it takes too long. Therefore always terminate by sending `SIGUSR2`.
+The above is also what the [LSF](https://en.wikipedia.org/wiki/Platform_LSF) batch system does when it notifies the job (mostly 10 minutes) before its runtime limit. The command `mpirun` of OpenMPI so far forwards `SIGUSR2`, thus the script `process.sh` ignores additional signals when `SIGUSR2/SIGINT` is caught. The command `mpirun` also forwards `SIGINT` but behaves [differently](https://www.open-mpi.org/doc/v1.8/man1/mpirun.1.php#toc15). It waits a bit and then sends `SIGKILL` which might terminate the cleanup routine if it takes too long. Therefore always terminate by sending `SIGUSR2`.
 
 #### Submit to the Cluster
 
@@ -466,8 +486,8 @@ Configure the analyzer job by
 configJob -x JobAnalyzeStartP-9.ini -p 1
 ```
 
-The job in `cluster/Launch_AnalyzeStart-P-9.0` is generated by `HPCJobConfigurator.jobGenerators.jobGeneratorMPI.ToolPipeline` specified in [`Launch.sh`](https://github.com/gabyx/GRSFramework/tree/master/simulations/examples/jobs/simulationStudies/avalanche1M-Tree-SimStudy/analyzeStartJob/Launch.sh). This generator sets up a tool pipeline ([`templates/PipelineSpecs.json`](https://github.com/gabyx/GRSFramework/tree/master/simulations/examples/jobs/simulationStudies/avalanche1M-Tree-SimStudy/analyzeStartJob/templates/PipelineSpecs.json)) where each process runs the same tools in the pipeline but with another data set. The embarassingly parallel work packages are built by [`scripts/frameGenerator.py`](https://github.com/gabyx/GRSFramework/tree/master/simulations/examples/jobs/simulationStudies/avalanche1M-Tree-SimStudy/analyzeStartJob/templates/PipelineSpecs.json). All frames (parallel work packages) are assigned to the number of processes by the job generator. Each frame runs through all tools in the pipeline in a certain process.
-A frame in the case of this anaylzer job is very simple: it consists of the instruction to analyze one whole [`.sim`](#multi-body-simulation-file) file.
+The job in `cluster/Launch_AnalyzeStart-P-9.0` is generated by `HPCJobConfigurator.jobGenerators.jobGeneratorMPI.ToolPipeline` specified in [`Launch.sh`](https://github.com/gabyx/GRSFramework/tree/master/simulations/examples/jobs/simulationStudies/avalanche1M-Tree-SimStudy/analyzeStartJob/Launch.sh). This generator sets up a tool pipeline ([`templates/PipelineSpecs.json`](https://github.com/gabyx/GRSFramework/tree/master/simulations/examples/jobs/simulationStudies/avalanche1M-Tree-SimStudy/analyzeStartJob/templates/PipelineSpecs.json)) where each process runs the same tools in the pipeline but with another data set. The embarrassingly parallel work packages are built by [`scripts/frameGenerator.py`](https://github.com/gabyx/GRSFramework/tree/master/simulations/examples/jobs/simulationStudies/avalanche1M-Tree-SimStudy/analyzeStartJob/templates/PipelineSpecs.json). All frames (parallel work packages) are assigned to the number of processes by the job generator. Each frame runs through all tools in the pipeline in a certain process.
+A frame in the case of this analyzer job is very simple: it consists of the instruction to analyze one whole [`.sim`](#multi-body-simulation-file) file.
 Since we have only one [`.sim`](#multi-body-simulation-file) file to analyze, this job does not make sense to run in parallel with more than one process (it is an example :-). If you do so, all processes except the first one will immediately return and wait.
 
 Launch the analyzer job as follows :
@@ -598,7 +618,7 @@ cluster/Launch_MyRenderJob-P-9StaticFarTest.0/launch.sh
 ```
 
 This rendering will render only the frame with index 2 of the `data/SimState-P-9-0.sim` (see settings in `JobRender-P-9-StaticFarTest.ini`) and will take some time.
-You can look in to the `$MYLOCALSCRATCH_DIR` while the render job is running and see the ouput of the converter which produced a file `GranularMaterial-f-2.rib`.
+You can look in to the `$MYLOCALSCRATCH_DIR` while the render job is running and see the output of the converter which produced a file `GranularMaterial-f-2.rib`.
 
 # Technical Details
 
@@ -820,7 +840,7 @@ In the simulation & playback state:
 | <kbd>**4**</kbd>                                                       | Show MPI domain decomposition (only grid) if specified in scene file.                                                                                                                                                                       |
 | <kbd>**L**</kbd>                                                       | Launch simulation thread.                                                                                                                                                                                                                   |
 | <kbd>**K**</kbd>                                                       | Stop simulation thread.                                                                                                                                                                                                                     |
-| <kbd>**M**</kbd>,<kbd>**N**</kbd>                                      | Decrease time scale. A time scale of 1.0 results in simualting in real-time if in _Realtime_ simulation mode or in _playback_ state.                                                                                                        |
+| <kbd>**M**</kbd>,<kbd>**N**</kbd>                                      | Decrease time scale. A time scale of 1.0 results in simulating in real-time if in _Realtime_ simulation mode or in _playback_ state.                                                                                                        |
 
 In the _playback_ state:
 
